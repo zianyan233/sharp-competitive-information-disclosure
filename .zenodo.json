@@ -1,0 +1,23 @@
+{
+  "title": "A Sharp Welfare Bound for Competitive Information Disclosure",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>In the competitive Bayesian persuasion game with independent qualities, the expected realized top-k benchmark is at most (1 + √2) times every equilibrium welfare. A heterogeneous one-slot family approaches the bound, proving uniform sharpness. This does not assert sharpness at every fixed k or for identical priors.</p><p>Independent preprint answering the first question in Section 6 of Banerjee, Munagala, Shen and Wang (STOC 2026), not a conference publication. Includes the paper, independently replayed Lean 4 proofs of the scalar core, and exact rational tests. The stochastic signaling model and equilibrium construction are proved in the paper. Substantial AI assistance is disclosed.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "competitive information disclosure",
+    "Bayesian persuasion",
+    "price of anarchy",
+    "algorithmic game theory",
+    "Lean 4"
+  ]
+}

@@ -1,0 +1,447 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A Sharp Welfare Bound for Competitive Information Disclosure},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PoA}{\operatorname{PoA}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.035}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A Sharp Welfare Bound for\\[2pt]Competitive Information Disclosure\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}
+\end{center}
+
+\begin{abstract}
+Independent senders commit to signaling schemes, and a principal selects
+the $k$ largest posterior means. We show that the first-best expected
+welfare is at most $1+\sqrt{2}$ times welfare at any Nash equilibrium,
+for every $k$ and the monotone selection utilities of Banerjee, Munagala,
+Shen and Wang. The proof samples one actual winner and uses two local
+signal refinements to bound the excess of each sender's true value over
+a common cutoff. A quantile inequality gives the constant. It is optimal
+uniformly over the model: a sequence with one selection, constant utilities
+and independent, nonidentical priors approaches the bound.
+\end{abstract}
+
+\section{Question and result}
+
+Banerjee, Munagala, Shen and Wang~\cite{bmsw} ask in Section~6 how to
+improve the factor $11+5\sqrt5$ in their Theorem~5.1. Their Theorem~3.1
+gives a limiting lower bound of $2$ for identical Bernoulli priors and
+one selection, using the symmetric equilibrium studied by Au and
+Kawai~\cite{ak}. Their Theorem~4.1 gives an upper bound of $4$ for
+identical priors, constant utilities and one selection. For the study of
+equilibria with asymmetric senders, see also Du et al.~\cite{du}.
+Here we bound welfare at \emph{every} equilibrium and give a matching
+family of explicit equilibria. No general existence theorem is needed.
+
+We use the model of~\cite[Sections~2.1--2.3]{bmsw}. There are $N$ independent
+qualities $V_i$ in $[0,1]$ with arbitrary laws. Before observing $V_i$,
+sender $i$ commits to a measurable signal space and a probability kernel
+from $[0,1]$ to that space. Signals $S_i$ are drawn independently given
+the qualities, each from its own kernel. Priors and schemes are known.
+The principal selects the $k$ highest scores
+$X_i=\E[V_i\mid S_i]$, breaking ties at the cutoff uniformly.
+A selected sender gets $u_i(V_i)$, otherwise zero. Each $u_i$ is
+continuous, nonnegative, nondecreasing and positive on $(0,1]$.
+Equilibrium precludes a gain from any unilateral change of signaling
+scheme, including its signal space.
+
+Write $B$ for the expected sum of the $k$ largest true qualities and $W$
+for the expected sum of the $k$ largest scores at the given equilibrium.
+By conditioning, $W$ is also the expected total quality selected.
+
+\begin{theorem}\label{thm:main}
+For all $1\le k\le N$ and every Nash equilibrium,
+\begin{equation}\label{eq:main}
+                     B\le (1+\sqrt2)W.
+\end{equation}
+The supremum of $\PoA=B/\inf_{\mathrm{NE}} W$ over instances with nonempty
+equilibrium set and $B>0$ is $1+\sqrt2$. The lower bound already holds
+with $k=1$, all $u_i\equiv1$ and independent, heterogeneous priors.
+\end{theorem}
+
+The assertion of sharpness is uniform, not a claim of sharpness for
+any fixed $k>1$ or for identical priors. If $B=0$, every quality is zero
+almost surely; we assign no ratio to $0/0$.
+
+\section{The law of one winner}
+
+Fix an equilibrium. Let $w_i(y)$ be the probability that sender $i$ would
+win with score $y$, facing the unchanged opponents. With $g$ opponents
+strictly above $y$ and $e$ equal to $y$, the conditional share is
+$\min\{1,\max\{0,(k-g)/(e+1)\}\}$. Averaging gives a nondecreasing Borel
+function. Independence makes the same function applicable after any
+unilateral change, even at a score not observed in equilibrium.
+
+After tie-breaking, choose uniformly among the $k$ actual winners and
+call the resulting score $Y$. Set $H(t)=\Pr(Y\le t)$ and
+$H(y-)=\Pr(Y<y)$. For bounded Borel $f$, conditioning on the scores gives
+\begin{equation}\label{eq:winner}
+     k\E[f(Y)]=\sum_i\E[f(X_i)w_i(X_i)],\qquad W=k\E Y .
+\end{equation}
+Let $M$ be the $k$th highest score, counting multiplicity. For every $i,y$,
+\begin{equation}\label{eq:strict}
+ H(y-)\le\Pr(M<y)
+ \le\Pr\bigl(\#\{j\ne i:X_j\ge y\}<k\bigr)\le w_i(y).
+\end{equation}
+Indeed $Y\ge M$ pathwise. Deleting $i$ cannot increase the count reaching
+$y$, and fewer than $k$ such opponents guarantee selection at $y$.
+Thus $H(t)\le w_i(z)$ for $z>t$. At equality the strict CDF is essential:
+two identical constant scores and one slot give $H(y)=1$ but $w_i(y)=1/2$.
+
+\paragraph{An envelope.}
+Put $Q(0)=0$ and $Q(p)=\inf\{t\in[0,1]:H(t)\ge p\}$ for $0<p\le1$.
+Right continuity gives $H(Q(p)-)\le p\le H(Q(p))$. For $p>0$ and $t\in[0,1]$,
+$Q(p)\le t$ exactly when $p\le H(t)$, so $Q$ sends the uniform law to
+the law of $Y$. Define, for $x,p\in[0,1]$,
+\begin{equation}\label{eq:envelope}
+ C(x)=\inf_{\substack{x\le t\le1\\H(t)>0}}\frac{t}{H(t)},\qquad
+ m(p)=C(Q(p)),\qquad d(p)=Q(p)-p\,m(p).
+\end{equation}
+The functions $C,m$ are nondecreasing, Borel and in $[0,1]$ (test
+$t=1$), and $C(x)\ge x$. Also $p\,m(p)\le Q(p)$ by testing $Q(p)$
+when $p>0$; at $p=0$ there is no division. Set
+\begin{equation}\label{eq:cut}
+ a=\sup_{0\le p\le1}d(p),\qquad
+ U=\int_0^1 m(p)\dd p=\E[C(Y)],\qquad
+ T=\int_0^1 Q(p)\dd p=W/k .
+\end{equation}
+Thus $0\le a\le1$. Equivalently $m(p)=\inf_{q\in[p,1]} Q(q)/q$ for
+$p>0$: test $t=Q(q)$ in one direction, and $q=H(t)$ for $t\ge Q(p)$
+in the other.
+
+\begin{lemma}\label{lem:slope}
+If $0\le y\le t\le1$ and $H(t)>0$, then
+\begin{equation}\label{eq:slope}
+                  y-a\le H(y-)\,\frac{t}{H(t)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $H(y-)=H(t)$ the right side is $t$. Otherwise for every
+$H(y-)<r\le H(t)$ we have $y\le Q(r)\le t$ and $m(r)\le t/H(t)$.
+Hence $y-a\le Q(r)-a\le r\,m(r)\le r\,t/H(t)$. Let $r$ decrease to
+$H(y-)$, which may be zero.
+\end{proof}
+
+\section{Charging excess quality to selection}
+
+\begin{lemma}\label{lem:charge}
+For every sender, almost surely,
+\begin{equation}\label{eq:charge}
+            \E[(V_i-a)_+\mid X_i]\le w_i(X_i)C(X_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the sender and omit the index. The cutoff $a$ is fixed by the
+equilibrium law, not by realized rivals. Conditional on $X=x$, let
+\[
+ I=\ind_{\{V>a\}},\qquad b=\E[I\mid X=x],\qquad
+ by=\E[VI\mid X=x],
+\]
+setting $y=0$ if $b=0$. Calibration gives $\E[V\mid X]=X$.
+When $b>0$, $y>a$, $0<by\le x\le y$ by separating the two groups,
+and the conditional excess equals $b(y-a)$. If $b=0$ or $x=0$ the
+excess vanishes.
+
+\paragraph{Feasible localization.}
+Even for an arbitrary measurable original signal space, the score is a
+measurable function of the signal: take the Radon--Nikodym derivative of
+$D\mapsto\E[V\ind_{\{S\in D\}}]$ with respect to its signal marginal
+and clamp to $[0,1]$. Likewise conditional moments given the real
+statistic $X$ have Borel versions. The sender can draw the original
+signal, compute $x$, and report $(x,\text{tag})$ with three distinct tags
+for marked, unmarked and unchanged. On a specified Borel region of scores
+use a marking probability
+\[
+ \varphi_x(V)=I+\theta(x)(1-I),\quad 0\le\theta(x)\le1,\qquad
+ \alpha=\E[\varphi_x(V)\mid X=x]=b+\theta(x)(1-b).
+\]
+Outside the region use the unchanged tag. Integrating the measurable
+tag probabilities against the original kernel gives a kernel committed
+to ex ante. On exceptional null sets use the unchanged rule. No
+conditioning kernel on the old signal space is required.
+
+If $\E[V\varphi_x(V)\mid X=x]=\alpha z(x)$, the marked score is $z(x)$
+where $\alpha>0$: test the identity against any bounded Borel function
+of $x$ on the marked region. The unchanged tag preserves the score and
+the integrated payoff there since selection depends only on the score.
+The unmarked payoff is nonnegative.
+
+For any fixed such test, equilibrium implies almost everywhere on its
+domain that
+\begin{equation}\label{eq:mark}
+ \E[u(V)\varphi_x(V)\mid X=x]\,w(z(x))
+      \le \E[u(V)\mid X=x]\,w(x).
+\end{equation}
+Indeed, if the strict reverse held on a positive-measure set, apply the
+mark exactly on that Borel set. Its marked payoff alone would strictly
+improve the ex ante utility. Furthermore
+$(u(V)-u(a))(I-b)\ge0$ pointwise. Conditioning and multiplying by
+$1-\theta(x)$ shows the marked utility total is at least
+$\alpha\E[u(V)\mid X=x]$. This last conditional mean of utility is positive
+almost surely on $x>0$: vanishing would force $V=0$ there.
+Consequently $\alpha w(z(x))\le w(x)$ on that domain almost surely.
+
+\paragraph{Two tests.}
+First mark only the upper group, so $b w(y)\le w(x)$. Second, for
+each fixed rational $z\in(0,1)$, on $0<x<z<y$ with $b>0$ use
+\[
+ \theta=\frac{b(y-z)}{b(y-z)+(z-x)}\in(0,1).
+\]
+Then $z\alpha=by+\theta(x-by)\ge by$, including when $z\le a$.
+Thus $by\,w(z)\le z\,w(x)$. These tests hold together off one null set
+per sender, since there is one upper-group test and countably many
+rational targets. Only now fix $x$ and choose an arbitrary $t\ge x$
+with $H(t)>0$.
+
+If $y\le t$, equations~\eqref{eq:slope} and~\eqref{eq:strict} give
+\[
+ b(y-a)\le bH(y-)\frac{t}{H(t)}
+          \le b w(y)\frac{t}{H(t)}\le w(x)\frac{t}{H(t)}.
+\]
+If $y>t$, take rationals $z$ in $(t,y)$ decreasing to $t$.
+Then $by\,H(t)\le by\,w(z)\le z\,w(x)$, whence
+$b(y-a)\le by\le t\,w(x)/H(t)$. We took no limit of $w$.
+Infimizing over $t$ proves~\eqref{eq:charge}, also when $w(x)=0$.
+\end{proof}
+
+For every realization, the sum of the largest $k$ true qualities is at
+most $ka$ plus the sum of \emph{all} positive excesses. Therefore
+Lemma~\ref{lem:charge} and~\eqref{eq:winner} yield
+\begin{equation}\label{eq:aggregate}
+ B\le ka+\sum_i \E[(V_i-a)_+]
+   \le ka+\sum_i\E[w_i(X_i)C(X_i)]=k(a+U).
+\end{equation}
+
+\section{The quantile inequality}
+
+\begin{lemma}\label{lem:geometry}
+With the definitions above, $a\le U$ and $a^2\le U(2T-U)$.
+\end{lemma}
+\begin{proof}
+Fix $p\in[0,1]$ and put $h=m(p)$, $\delta=d(p)$. Since $C(x)\ge x$
+and $m$ is nondecreasing,
+\begin{equation}\label{eq:cap}
+  0\le\delta\le (1-p)h\le\int_p^1 m(s)\dd s\le U .
+\end{equation}
+For $p\le s\le1$ we have the supporting line
+\begin{equation}\label{eq:ray}
+                       d(s)\ge Q(p)-s h .
+\end{equation}
+Indeed take any $t\ge Q(p)$ with $H(t)>0$. If $t\ge Q(s)$ then
+$t/H(t)\ge m(s)$ and $Q(p)\le Q(s)$. Otherwise $H(t)<s$ and
+$s\,t/H(t)\ge t\ge Q(p)$. In both cases $d(s)\ge Q(p)-s\,t/H(t)$.
+Taking the supremum of the right side over $t$ proves~\eqref{eq:ray};
+no minimizing threshold is assumed.
+
+When $h>0$, the line in~\eqref{eq:ray} cuts the axis at
+$q=Q(p)/h=p+\delta/h\le1$. Thus the area of the triangle on $[p,q]$
+gives $2\int_0^1 d(s)\dd s\ge\delta^2/h$. To control the denominator
+let $J=2\int_0^1 s\,m(s)\dd s-U$. On any interval $[l,v]$ with midpoint
+$z$, monotonicity gives
+\[
+ \int_l^v (2s-l-v)m(s)\dd s
+   =2\int_l^v(s-z)(m(s)-m(z))\dd s\ge0.
+\]
+Use this first on $[0,1]$, then on $[0,p]$ and $[p,1]$ separately:
+\begin{equation}\label{eq:cov}
+ J\ge0,\qquad
+ J\ge\int_p^1m(s)\dd s-(1-p)U\ge(1-p)(h-U).
+\end{equation}
+Now $2T-U=2\int_0^1 d(s)\dd s+J\ge0$. For $0<h\le U$, the triangle
+alone gives $\delta^2\le U(2T-U)$. For $h>U>0$,
+\eqref{eq:cap} implies $\delta^2\le h(1-p)U$, so
+\[
+ \delta^2(1/U-1/h)\le(1-p)(h-U)\le J .
+\]
+This gives the same bound. If $h=0$ or $U=0$, then $\delta=0$
+by~\eqref{eq:cap}. Taking the supremum over $p$ completes the proof.
+\end{proof}
+
+For $U>0$, Lemma~\ref{lem:geometry} and the identity
+\[
+ (1+\sqrt2)(U^2+a^2)-2U(U+a)
+   =(1+\sqrt2)\bigl(a-(\sqrt2-1)U\bigr)^2
+\]
+give $U+a\le(1+\sqrt2)T$. For $U=0$ the same follows from $a=0$.
+Equation~\eqref{eq:aggregate} proves the upper half of
+Theorem~\ref{thm:main}. Taking the infimum over equilibria is legitimate:
+when $B>0$ it is bounded below by $B/(1+\sqrt2)$.
+
+The geometry is tight for $Q(p)=\max\{c,Lp\}$ on $p>0$, with
+$0<c<L\le1$. Here $m(p)=L$ for $p>0$, $a=c$ and
+$2T=L+c^2/L$. This suggests forcing a minimum winning score while
+preserving a power law above it. The next construction also makes the
+true first-best large enough; tightness of the area inequality alone
+would not suffice.
+
+\section{Matching equilibria with one selection}
+
+Take $n\ge2$, $0<r,L<1$ and set
+\[
+  c=Lr,\qquad t=r^{1/(n-1)},\qquad A=t^n,\qquad
+  \ell=L\frac{r-A}{1-A},\qquad D=c-L(c-\ell).
+\]
+Then $A=rt<r$, $0<\ell<D<c<L<1$ and
+$(c-\ell)/(L-\ell)=A$. There are $n+2$ independent senders, one slot,
+and every sender gets utility $1$ if selected. A pooling sender fixes
+the minimum winning score at $c$. A second sender never wins but
+both discourages deviations below $c$ and raises the first-best value
+when the other qualities are small.
+
+\paragraph{Regular senders.}
+Each of $n$ regular qualities is Bernoulli with success probability
+$\pi=L(1-A)/n$. Define a score law $G$ by drawing $u$ uniformly on
+$[0,1]$ and returning $0$ when $u\le t$, and $L u^{n-1}$ otherwise.
+It has an atom of mass $t$ at zero, no mass on $(0,c]$, and CDF
+$G(s)=(s/L)^{1/(n-1)}$ for $c\le s\le L$. Its mean is
+$\int_t^1 L u^{n-1}\dd u=\pi$. Use the following signal kernel for
+\emph{every} $v\in[0,1]$:
+\begin{equation}\label{eq:kernel}
+ K(v,\mathrm{d}s)=
+ \left(v\,\frac{s}{\pi}+(1-v)\frac{1-s}{1-\pi}\right)G(\mathrm{d}s).
+\end{equation}
+This is a convex combination of two probability measures; on each Borel
+set the probability is affine in $v$. In particular the kernel is defined
+also at all null prior types in $(0,1)$. Under the Bernoulli prior its
+signal law is $G$, and for every Borel set $E$,
+$\E[V\ind_{\{S\in E\}}]=\int_E s\,G(\mathrm{d}s)$. Hence the posterior
+mean is the signal itself almost surely.
+
+\paragraph{Base and floor.}
+The base has quality $1$ with probability
+$\beta=(c-\ell)/(1-\ell)$ and $\ell$ otherwise. It sends the constant
+$c$, its prior mean. The floor has uniform quality on $[D,c]$ and sends
+its quality. The two kernels are respectively $\delta_c$ and $\delta_v$
+for every $v\in[0,1]$.
+
+\begin{lemma}\label{lem:equilibrium}
+These schemes form a Nash equilibrium against arbitrary unilateral
+signaling schemes.
+\end{lemma}
+\begin{proof}
+Under any deviation the posterior mean lies almost surely in the closed
+convex hull of the true support and its expectation is the prior mean.
+It therefore suffices to bound the winning probability by an affine
+function on that hull and attain the bound in expectation.
+
+A regular sender loses below $c$. At $c$ all $n-1$ other regular scores
+must be zero; then the sender ties only the base almost surely, and the
+unconditional win probability is $t^{n-1}/2=r/2$. For $c<s\le L$ it is
+$G(s)^{n-1}=s/L$, and above $L$ it is $1$. This is everywhere at most
+$s/L$, with equality $G$-almost surely, including at zero. Thus no
+deviation beats $\pi/L$.
+
+For the base the posterior range is $[\ell,1]$. For $\ell\le s\le c$
+the win probability equals
+\[
+ A\max\left\{0,\frac{s-D}{c-D}\right\}
+ \le A\frac{s-\ell}{c-\ell}=\frac{s-\ell}{L-\ell},
+\]
+using $D\ge\ell$. On $[c,L]$ the probability is
+$(s/L)^{n/(n-1)}$. Convexity places this curve below the chord through
+$(c,A)$ and $(L,1)$, the same affine bound. Above $L$ the bound is
+at least $1$. Pooling attains the resulting upper bound $A$ in
+expectation.
+
+Finally, for the floor $c-V>0$ almost surely. Under any signal its
+conditional expectation is strictly positive almost surely: its integral
+over an event of positive probability cannot vanish. The floor's score
+therefore remains below the pooled score $c$ almost surely, so even a
+tie cannot yield a gain.
+\end{proof}
+
+\paragraph{Welfare and a finite gap estimate.}
+The base contributes $cA$ in expectation; the regular senders together
+contribute $n\E_G[S^2]/L$. Since $t^{2n-1}=rA$, this yields
+\begin{equation}\label{eq:welfare}
+ W=cA+\frac{nL(1-t^{2n-1})}{2n-1}
+      =L\,\frac{n+(n-1)rA}{2n-1}.
+\end{equation}
+The highest quality is $1$ if any regular or base sender realizes $1$;
+otherwise it is the independent floor, of mean $f=(D+c)/2$. Hence
+\begin{equation}\label{eq:best}
+                 B=1-(1-\beta)(1-\pi)^n(1-f).
+\end{equation}
+For example $n=3$, $t=2/3$, $r=4/9$, $L=1/100$ give
+\[
+ W=\frac{793}{121500}
+ \qquad\text{and}\qquad
+ \frac{B}{W}=\frac{4380359752716473}{2080824020437500}>2.105.
+\]
+
+Now choose $L=1/n$. Since
+$1-t^n=(1-t)\sum_{j=0}^{n-1}t^j\ge n(1-t)r=n(r-A)$,
+we have $\ell\le L^2$. Write $S_0=n\pi+\beta+f$. Using
+$\beta\ge c-\ell=A(L-\ell)$ and $f\ge Lr-L^2/2$ gives
+\[
+      L(1+r)-\tfrac32 L^2\le S_0\le 3L,
+\]
+where the upper bound uses $\beta\le c$, $f\le c$ and $n\pi\le L$.
+The first two terms of inclusion--exclusion for the product
+in~\eqref{eq:best} give $B\ge S_0-S_0^2/2$ (use an independent
+Bernoulli variable of mean $f$ in this product). Also $A\le r$
+in~\eqref{eq:welfare}. Consequently
+\begin{equation}\label{eq:finite}
+ \frac{B}{L}\ge1+r-6L,\qquad
+ \frac{2W}{L}\le1+r^2+\frac{1-r^2}{2n-1}\le1+r^2+L.
+\end{equation}
+Set $r=\sqrt2-1$. For any $0\le R<1+\sqrt2=2(1+r)/(1+r^2)$ choose
+\[
+                 n>\frac{12+R}{2(1+r)-R(1+r^2)}.
+\]
+Then~\eqref{eq:finite} gives $B>RW$. One can even take $n=2^j+1$,
+obtaining $t$ from $r$ by $j$ successive square roots. The infimum
+of equilibrium welfare on each such instance is at most the displayed
+$W$. This proves the lower half of Theorem~\ref{thm:main} as a
+supremum, without asserting attainment by a finite market.
+
+\paragraph{Verification scope and disclosure.}
+This independent working paper is not a publication of the source
+conference. AI assistance was used extensively in developing, writing,
+checking and formalizing the arguments. The nine Lean modules compile
+under Lean 4.33.1. All 79 audited declarations use only the standard
+axioms. They cover the conditional scalar upper bound and the lower
+family's algebra. The construction of conditional expectations, the
+validity of signaling deviations and the realization of the proposed
+equilibria are proved on paper, not in Lean. Finite rational tests are
+not proofs for arbitrary signal laws.
+
+\begin{thebibliography}{9}
+\bibitem{bmsw}
+S.~Banerjee, K.~Munagala, Y.~Shen and K.~Wang.
+\href{https://doi.org/10.1145/3798129.3800840}{The Price of Competitive
+Information Disclosure}. STOC 2026.
+Section and theorem numbers here follow the
+\href{https://arxiv.org/abs/2504.10459v3}{authors' accepted manuscript,
+arXiv:2504.10459v3}; the question is on printed p.~19.
+
+\bibitem{ak}
+P.~H.~Au and K.~Kawai.
+\href{https://doi.org/10.1016/j.geb.2019.10.002}{Competitive information
+disclosure by multiple senders}. \emph{Games and Economic Behavior}
+119 (2020), 56--78.
+
+\bibitem{du}
+Z.~Du, W.~Tang, Z.~Wang and S.~Zhang.
+\href{https://doi.org/10.1145/3670865.3673474}{Competitive Information
+Design with Asymmetric Senders}. EC 2024, p.~1203.
+\end{thebibliography}
+\end{document}

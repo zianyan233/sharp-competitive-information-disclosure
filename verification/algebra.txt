@@ -1,0 +1,2 @@
+Exact rational checks: {'laws': 461, 'capped_primitive': 6254, 'zero_slope': 630, 'ray_and_segment': 12964, 'zero_left': 3960, 'strictly_flat': 600, 'raised_area': 2497, 'nonattained_sample_gap': 456, 'positive_compensation': 598, 'power_recurrence': 378, 'one_scale_markets': 251}
+Finite tests only; no assertion of Nash equilibrium, general-law validity or Lean acceptance.

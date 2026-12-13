@@ -1,0 +1,5 @@
+Quantile geometry {'empirical_laws': 1715, 'zero_laws': 6, 'slope_tests': 145874, 'zero_left_endpoint': 46347, 'flat_cdf': 36051, 'continuous_geometry_equalities': 276}
+Winner and individual score probabilities {'markets_with_k': 720, 'sender_threshold_tests': 13050, 'split_tie_profiles': 4002, 'weak_cdf_counterchecks': 1617}
+Local kernel identities {'conditional_mark_tests': 3036, 'utility_covariances': 12144, 'dilution_with_z_le_a': 649}
+Five senders: B, W, ratio 4380359752716473/318814777406250000 793/121500 4380359752716473/2080824020437500
+Lower family {'affine_majorant_checks': 3780, 'rational_parameter_markets': 90, 'Bonferroni_large_instances': 3}

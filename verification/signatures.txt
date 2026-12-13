@@ -1,0 +1,168 @@
+Disclosure.sharp_from_law.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} {K : Disclosure.Quantiles} (L : Disclosure.Law K)
+  (agents : Finset ι) (avg : ι → (Ω → ℝ) → ℝ) (havg : ∀ i ∈ agents, Monotone (avg i)) (gain cost : ι → Ω → ℝ)
+  (cells : ∀ i ∈ agents, ∀ (ω : Ω), Disclosure.Charged K (gain i ω) (cost i ω)) {k B W : ℝ} (hk : 0 ≤ k)
+  (best : B ≤ k * K.cut + ∑ i ∈ agents, avg i (gain i)) (fees : ∑ i ∈ agents, avg i (cost i) = k * L.E K.C)
+  (winner : W = k * L.E fun x => x) : B ≤ (1 + √2) * W
+Disclosure.sharp_upper.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} (K : Disclosure.Quantiles) (agents : Finset ι)
+  (avg : ι → (Ω → ℝ) → ℝ) (havg : ∀ i ∈ agents, Monotone (avg i)) (gain cost : ι → Ω → ℝ)
+  (cells : ∀ i ∈ agents, ∀ (ω : Ω), Disclosure.Charged K (gain i ω) (cost i ω)) {F G : ℝ → ℝ}
+  (hf : Disclosure.Area K.Q F) (hg : Disclosure.Area K.m G) {k B W : ℝ} (hk : 0 ≤ k)
+  (best : B ≤ k * K.cut + ∑ i ∈ agents, avg i (gain i)) (fees : ∑ i ∈ agents, avg i (cost i) = k * (G 1 - G 0))
+  (winner : W = k * (F 1 - F 0)) : B ≤ (1 + √2) * W
+Disclosure.Quantiles.slope (K : Disclosure.Quantiles) {y t : ℝ} (hy : 0 ≤ y) (hyt : y ≤ t) (ht : t ≤ 1)
+  (hH : 0 < K.H t) : y - K.cut ≤ K.left y * (t / K.H t)
+Disclosure.point_geometry {Q m F G : ℝ → ℝ} (sh : Disclosure.Shape Q m) (hF : Disclosure.Area Q F)
+  (hG : Disclosure.Area m G) {p : ℝ} (hp : 0 ≤ p) (hp1 : p ≤ 1) :
+  (Q p - p * m p) ^ 2 ≤ (G 1 - G 0) * (2 * (F 1 - F 0) - (G 1 - G 0)) ∧ Q p - p * m p ≤ G 1 - G 0
+Disclosure.Cell.charge {K : Disclosure.Quantiles} (c : Disclosure.Cell K) : c.b * (c.y - K.cut) ≤ c.win c.x * K.C c.x
+Disclosure.global_base {t L e d c s w : ℝ} (ht : 0 ≤ t) (j : ℕ) (hA : t ^ (j + 1) < 1) (hL : 0 ≤ L) (he : e < L)
+  (id : (1 - t ^ (j + 1)) * e = L * (t ^ j - t ^ (j + 1))) (hed : e ≤ d) (hdc : d < c) (hs : e ≤ s) (hw : w ≤ 1)
+  (low : s ≤ c → w ≤ (c - e) / (L - e) * max 0 ((s - d) / (c - d)))
+  (middle : c ≤ s → s ≤ L → ∃ u, t ≤ u ∧ u ≤ 1 ∧ s = L * u ^ j ∧ w ≤ u ^ (j + 1)) : w ≤ (s - e) / (L - e)
+Disclosure.gap_witness {C : ℝ} (hC : 0 ≤ C) (hlt : C < 1 + √2) : ∃ n, 1 < ↑n ∧ ∃ X, C * X.W < X.best
+Disclosure.event_bridge.{u_1, u_2} {ι : Type u_1} {Ω : Type u_2} [DecidableEq ι] (K : Disclosure.Quantiles)
+  (agents : Finset ι) (owner : ι) (k : ℕ) (scores : Ω → ι → ℝ) (chosen : Ω → Finset ι) (idx : Ω → ι)
+  (picked : ∀ (ω : Ω), idx ω ∈ chosen ω) (size : ∀ (ω : Ω), (chosen ω).card = k)
+  (top : ∀ (ω : Ω), ∀ i ∈ chosen ω, ∀ j ∈ agents, j ∉ chosen ω → scores ω j ≤ scores ω i) (P : Set Ω → ℝ)
+  (hP : Monotone P) (win : ℝ → ℝ) (left : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → K.left z = P {ω | scores ω (idx ω) < z})
+  (cdf : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → K.H t = P {ω | scores ω (idx ω) ≤ t})
+  (certain : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → P {ω | {j ∈ agents.erase owner | z ≤ scores ω j}.card < k} ≤ win z) :
+  (∀ (z : ℝ), 0 ≤ z → z ≤ 1 → K.left z ≤ win z) ∧ ∀ (t z : ℝ), 0 ≤ t → t < z → z ≤ 1 → K.H t ≤ win z
+Disclosure.necessary_sharp {C : ℝ} (hC : 0 ≤ C) (supply : ∀ (z : ℝ), ∃ n, 1 < ↑n ∧ z < ↑n ∧ ∃ X, X.best ≤ C * X.W) :
+  1 + √2 ≤ C
+structure Disclosure.Quantiles : Type
+number of parameters: 0
+fields:
+  Disclosure.Quantiles.H : ℝ → ℝ
+  Disclosure.Quantiles.left : ℝ → ℝ
+  Disclosure.Quantiles.Q : ℝ → ℝ
+  Disclosure.Quantiles.top : self.H 1 = 1
+  Disclosure.Quantiles.bound : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → self.H t ≤ 1
+  Disclosure.Quantiles.leftNonneg : ∀ (y : ℝ), 0 ≤ y → y ≤ 1 → 0 ≤ self.left y
+  Disclosure.Quantiles.leftBelow : ∀ (y t : ℝ), 0 ≤ y → y ≤ t → t ≤ 1 → self.left y ≤ self.H t
+  Disclosure.Quantiles.qInc : Disclosure.Increasing self.Q
+  Disclosure.Quantiles.qZero : self.Q 0 = 0
+  Disclosure.Quantiles.qTop : self.Q 1 ≤ 1
+  Disclosure.Quantiles.reach : ∀ (p : ℝ), 0 < p → p ≤ 1 → p ≤ self.H (self.Q p)
+  Disclosure.Quantiles.bracket : ∀ (p t : ℝ), 0 < p → p ≤ 1 → 0 ≤ t → t ≤ 1 → p ≤ self.H t → self.Q p ≤ t
+  Disclosure.Quantiles.above : ∀ (p y : ℝ), 0 < p → p ≤ 1 → 0 ≤ y → y ≤ 1 → self.left y < p → y ≤ self.Q p
+constructor:
+  Disclosure.Quantiles.mk (H left Q : ℝ → ℝ) (top : H 1 = 1) (bound : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → H t ≤ 1)
+    (leftNonneg : ∀ (y : ℝ), 0 ≤ y → y ≤ 1 → 0 ≤ left y) (leftBelow : ∀ (y t : ℝ), 0 ≤ y → y ≤ t → t ≤ 1 → left y ≤ H t)
+    (qInc : Disclosure.Increasing Q) (qZero : Q 0 = 0) (qTop : Q 1 ≤ 1) (reach : ∀ (p : ℝ), 0 < p → p ≤ 1 → p ≤ H (Q p))
+    (bracket : ∀ (p t : ℝ), 0 < p → p ≤ 1 → 0 ≤ t → t ≤ 1 → p ≤ H t → Q p ≤ t)
+    (above : ∀ (p y : ℝ), 0 < p → p ≤ 1 → 0 ≤ y → y ≤ 1 → left y < p → y ≤ Q p) : Disclosure.Quantiles
+structure Disclosure.Law (K : Disclosure.Quantiles) : Type
+number of parameters: 1
+fields:
+  Disclosure.Law.E : (ℝ → ℝ) → ℝ
+  Disclosure.Law.mono : ∀ (f g : ℝ → ℝ),
+      Disclosure.Increasing f → Disclosure.Increasing g → (∀ (t : ℝ), 0 ≤ t → t ≤ 1 → f t ≤ g t) → self.E f ≤ self.E g
+  Disclosure.Law.const : ∀ (c : ℝ), (self.E fun x => c) = c
+  Disclosure.Law.leftBound : ∀ (p : ℝ), 0 ≤ p → p ≤ 1 → K.left (K.Q p) ≤ p
+  Disclosure.Law.strictTail : ∀ (f : ℝ → ℝ),
+      Disclosure.Increasing f →
+        ∀ (a d : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ d → (self.E fun t => f t + if a < t then d else 0) = self.E f + (1 - K.H a) * d
+  Disclosure.Law.closedTail : ∀ (f : ℝ → ℝ),
+      Disclosure.Increasing f →
+        ∀ (a d : ℝ),
+          0 ≤ a → a ≤ 1 → 0 ≤ d → (self.E fun t => f t + if a ≤ t then d else 0) = self.E f + (1 - K.left a) * d
+constructor:
+  Disclosure.Law.mk {K : Disclosure.Quantiles} (E : (ℝ → ℝ) → ℝ)
+    (mono :
+      ∀ (f g : ℝ → ℝ),
+        Disclosure.Increasing f → Disclosure.Increasing g → (∀ (t : ℝ), 0 ≤ t → t ≤ 1 → f t ≤ g t) → E f ≤ E g)
+    (const : ∀ (c : ℝ), (E fun x => c) = c) (leftBound : ∀ (p : ℝ), 0 ≤ p → p ≤ 1 → K.left (K.Q p) ≤ p)
+    (strictTail :
+      ∀ (f : ℝ → ℝ),
+        Disclosure.Increasing f →
+          ∀ (a d : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ d → (E fun t => f t + if a < t then d else 0) = E f + (1 - K.H a) * d)
+    (closedTail :
+      ∀ (f : ℝ → ℝ),
+        Disclosure.Increasing f →
+          ∀ (a d : ℝ), 0 ≤ a → a ≤ 1 → 0 ≤ d → (E fun t => f t + if a ≤ t then d else 0) = E f + (1 - K.left a) * d) :
+    Disclosure.Law K
+structure Disclosure.Cell (K : Disclosure.Quantiles) : Type
+number of parameters: 1
+fields:
+  Disclosure.Cell.x : ℝ
+  Disclosure.Cell.y : ℝ
+  Disclosure.Cell.b : ℝ
+  Disclosure.Cell.hi : ℝ
+  Disclosure.Cell.lo : ℝ
+  Disclosure.Cell.win : ℝ → ℝ
+  Disclosure.Cell.x0 : 0 < self.x
+  Disclosure.Cell.xy : self.x ≤ self.y
+  Disclosure.Cell.y1 : self.y ≤ 1
+  Disclosure.Cell.b0 : 0 < self.b
+  Disclosure.Cell.b1 : self.b ≤ 1
+  Disclosure.Cell.mass : self.b * self.y ≤ self.x
+  Disclosure.Cell.positive : 0 < self.hi + self.lo
+  Disclosure.Cell.cov : self.b * (self.hi + self.lo) ≤ self.hi
+  Disclosure.Cell.win0 : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → 0 ≤ self.win z
+  Disclosure.Cell.strictCDF : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → K.left z ≤ self.win z
+  Disclosure.Cell.larger : ∀ (t z : ℝ), 0 ≤ t → t < z → z ≤ 1 → K.H t ≤ self.win z
+  Disclosure.Cell.noGain : ∀ (θ z : ℝ),
+      0 ≤ θ →
+        θ ≤ 1 →
+          (θ = 0 ∧ z = self.y ∨
+              self.x < z ∧
+                z < self.y ∧ ∃ q, z = ↑q ∧ θ = self.b * (self.y - z) / (self.b * (self.y - z) + (z - self.x))) →
+            self.b * self.y + θ * (self.x - self.b * self.y) = (self.b + θ * (1 - self.b)) * z →
+              (self.hi + θ * self.lo) * self.win z ≤ (self.hi + self.lo) * self.win self.x
+constructor:
+  Disclosure.Cell.mk {K : Disclosure.Quantiles} (x y b hi lo : ℝ) (win : ℝ → ℝ) (x0 : 0 < x) (xy : x ≤ y) (y1 : y ≤ 1)
+    (b0 : 0 < b) (b1 : b ≤ 1) (mass : b * y ≤ x) (positive : 0 < hi + lo) (cov : b * (hi + lo) ≤ hi)
+    (win0 : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → 0 ≤ win z) (strictCDF : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → K.left z ≤ win z)
+    (larger : ∀ (t z : ℝ), 0 ≤ t → t < z → z ≤ 1 → K.H t ≤ win z)
+    (noGain :
+      ∀ (θ z : ℝ),
+        0 ≤ θ →
+          θ ≤ 1 →
+            (θ = 0 ∧ z = y ∨ x < z ∧ z < y ∧ ∃ q, z = ↑q ∧ θ = b * (y - z) / (b * (y - z) + (z - x))) →
+              b * y + θ * (x - b * y) = (b + θ * (1 - b)) * z → (hi + θ * lo) * win z ≤ (hi + lo) * win x) :
+    Disclosure.Cell K
+inductive Disclosure.Charged : Disclosure.Quantiles → ℝ → ℝ → Prop
+number of parameters: 1
+constructors:
+Disclosure.Charged.empty : ∀ {K : Disclosure.Quantiles} (v : ℝ), 0 ≤ v → Disclosure.Charged K 0 v
+Disclosure.Charged.active : ∀ {K : Disclosure.Quantiles} (c : Disclosure.Cell K),
+  Disclosure.Charged K (c.b * (c.y - K.cut)) (c.win c.x * K.C c.x)
+structure Disclosure.Family (n : ℕ) (r : ℝ) : Type
+number of parameters: 2
+fields:
+  Disclosure.Family.t : ℝ
+  Disclosure.Family.A : ℝ
+  Disclosure.Family.L : ℝ
+  Disclosure.Family.ell : ℝ
+  Disclosure.Family.b : ℝ
+  Disclosure.Family.p : ℝ
+  Disclosure.Family.f : ℝ
+  Disclosure.Family.W : ℝ
+  Disclosure.Family.root : ∃ j, n = j + 1 ∧ r = self.t ^ j ∧ self.A = self.t ^ (j + 1)
+  Disclosure.Family.t0 : 0 ≤ self.t
+  Disclosure.Family.t1 : self.t ≤ 1
+  Disclosure.Family.A1 : self.A < 1
+  Disclosure.Family.L0 : 0 < self.L
+  Disclosure.Family.unitL : ↑n * self.L = 1
+  Disclosure.Family.ell0 : 0 ≤ self.ell
+  Disclosure.Family.shift : (1 - self.A) * self.ell = self.L * (r - self.A)
+  Disclosure.Family.b0 : 0 ≤ self.b
+  Disclosure.Family.b1 : self.b ≤ 1
+  Disclosure.Family.base : self.b * (1 - self.ell) = self.L * r - self.ell
+  Disclosure.Family.p0 : 0 ≤ self.p
+  Disclosure.Family.p1 : self.p ≤ 1
+  Disclosure.Family.regular : ↑n * self.p = self.L * (1 - self.A)
+  Disclosure.Family.f0 : 0 ≤ self.f
+  Disclosure.Family.f1 : self.f ≤ 1
+  Disclosure.Family.floorMean : 2 * self.f = 2 * self.L * r - self.L * (self.L * r - self.ell)
+  Disclosure.Family.welfare : (2 * ↑n - 1) * self.W = self.L * (↑n + (↑n - 1) * r * self.A)
+constructor:
+  Disclosure.Family.mk {n : ℕ} {r : ℝ} (t A L ell b p f W : ℝ) (root : ∃ j, n = j + 1 ∧ r = t ^ j ∧ A = t ^ (j + 1))
+    (t0 : 0 ≤ t) (t1 : t ≤ 1) (A1 : A < 1) (L0 : 0 < L) (unitL : ↑n * L = 1) (ell0 : 0 ≤ ell)
+    (shift : (1 - A) * ell = L * (r - A)) (b0 : 0 ≤ b) (b1 : b ≤ 1) (base : b * (1 - ell) = L * r - ell) (p0 : 0 ≤ p)
+    (p1 : p ≤ 1) (regular : ↑n * p = L * (1 - A)) (f0 : 0 ≤ f) (f1 : f ≤ 1)
+    (floorMean : 2 * f = 2 * L * r - L * (L * r - ell)) (welfare : (2 * ↑n - 1) * W = L * (↑n + (↑n - 1) * r * A)) :
+    Disclosure.Family n r
+def Disclosure.Family.best : {n : ℕ} → {r : ℝ} → Disclosure.Family n r → ℝ :=
+fun {n} {r} X => 1 - (1 - X.b) * (1 - X.p) ^ n * (1 - X.f)
