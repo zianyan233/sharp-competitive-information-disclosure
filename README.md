@@ -1,5 +1,7 @@
 # A Sharp Welfare Bound for Competitive Information Disclosure
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530422.svg)](https://doi.org/10.5281/zenodo.25530422)
+
 Yuanhongde Wang · [ORCID](https://orcid.org/0009-0002-0915-1481)
 
 [Six-page paper](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Formalization scope](FORMALIZATION.md) · [Verification](VERIFICATION.md)
