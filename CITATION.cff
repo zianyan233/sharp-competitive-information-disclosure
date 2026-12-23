@@ -7,5 +7,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-0915-1481"
 version: 1.0.0
 date-released: 2026-12-13
+doi: "10.5281/zenodo.25530422"
+url: "https://doi.org/10.5281/zenodo.25530422"
 license: MIT
 repository-code: "https://github.com/zianyan233/sharp-competitive-information-disclosure"
